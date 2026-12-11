@@ -35,5 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SchoolGlass-APK
-          path: project/SchoolGlassAndroid/app/build/outputs/apk/de
-          bug/*.apk
+          path: project/SchoolGlassAndroid/app/build/outputs/apk/debug/*.apk
