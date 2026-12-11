@@ -4,19 +4,16 @@ name: Build School Glass APK
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'SchoolGlassAndroid.zip'
-      - '.github/workflows/main.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Extract project ZIP
         run: unzip SchoolGlassAndroid.zip -d project
 
       - name: Set up Java
@@ -34,7 +31,7 @@ jobs:
         working-directory: project/SchoolGlassAndroid
         run: gradle assembleDebug
 
-      - name: Save APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SchoolGlass-APK
